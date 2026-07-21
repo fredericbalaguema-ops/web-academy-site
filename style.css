@@ -1,0 +1,445 @@
+/* ==========================================================================
+   style.css — Web Academy / Labo IA CAEB
+   Séance 4 : sélecteurs, couleurs, typographie, box model
+   Séance 5 : Flexbox, aligner et distribuer
+   Séance 6 : Grid et positionnement
+   Séance 7 : Responsive design et media queries
+   Thème : couleurs du drapeau béninois (vert / jaune / rouge)
+   Ce fichier est relié à TOUTES les pages du site (même header/footer partout)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BASE : styles appliqués à toute la page
+   -------------------------------------------------------------------------- */
+
+body {
+    font-family: Arial, sans-serif; /* police avec solution de repli */
+    line-height: 1.5;               /* confort de lecture */
+    margin: 0;                      /* on enlève la marge par défaut du navigateur */
+    color: #222;                    /* texte gris très foncé, plus doux que le noir pur */
+    background-color: #f7f7f7;      /* fond général légèrement gris */
+    /* Séance 6 : le header devient fixe (voir section 2), on compense sa hauteur
+       ici pour que le haut de la page ne soit jamais caché en dessous.
+       Séance 7 : cette compensation est retirée sur téléphone (voir media queries),
+       car l'en-tête n'y est plus fixe. */
+    padding-top: 90px;
+}
+
+/* Séance 7 : règle universelle, aucune image ne doit jamais dépasser
+   la largeur de son conteneur, quel que soit l'écran */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Titre principal de chaque page : centré, en majuscules */
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    color: #008751; /* vert du drapeau */
+}
+
+h2 {
+    color: #008751; /* vert foncé, cohérent avec h1 */
+}
+
+/* --------------------------------------------------------------------------
+   2. EN-TÊTE (header + nav)
+   Séance 5 : Flexbox pour aligner titre et nav sur une même ligne
+   Séance 6 : position fixed pour rester visible pendant le défilement
+   -------------------------------------------------------------------------- */
+
+header {
+    background-color: #FCD116; /* jaune clair du drapeau */
+    padding: 20px;
+    display: flex;                  /* activation de Flexbox sur le header */
+    justify-content: space-between; /* titre à gauche, nav à droite */
+    align-items: center;            /* centrage vertical des deux éléments */
+    flex-wrap: wrap;                /* passe à la ligne sur petit écran */
+    gap: 10px;                      /* espace si ça retombe à la ligne */
+
+    /* En-tête collant (exercice 3, séance 6) */
+    position: fixed;   /* sort le header du flux normal, il reste à l'écran */
+    top: 0;
+    left: 0;
+    width: 100%;        /* occupe toute la largeur même en position fixed */
+    z-index: 10;         /* reste au-dessus du reste du contenu */
+    box-sizing: border-box; /* le padding ne dépasse pas des 100% de largeur */
+}
+
+/* Le h1 était centré pour la séance 4 (page seule) ; dans le header flex
+   on ne veut plus qu'il prenne toute la largeur, donc on retire le centrage */
+header h1 {
+    text-align: left;
+    margin: 0; /* on enlève la marge par défaut du h1 pour un alignement propre */
+}
+
+/* La liste du nav passe en ligne horizontale (avant : liste verticale) */
+nav ul {
+    display: flex;        /* les <li> se placent côte à côte */
+    list-style: none;     /* on supprime les puces */
+    margin: 0;
+    padding: 0;
+    gap: 20px;             /* espacement moderne entre les liens */
+}
+
+nav a {
+    color: #222;                    /* texte lisible sur fond jaune */
+    text-decoration: none;          /* pas de soulignement */
+    font-weight: bold;
+    padding: 8px 14px;              /* bonus : effet "bouton" */
+    border-radius: 6px;             /* coins arrondis du bouton */
+}
+
+/* Effet au survol : fond vert + texte blanc (bonus exercice 1, séance 5) */
+nav a:hover {
+    background-color: #008751;
+    color: white;
+}
+
+/* --------------------------------------------------------------------------
+   3. ZONE DE BIENVENUE (hero)
+   Séance 5, exercice 2 : bloc de 250px centré sur les deux axes
+   -------------------------------------------------------------------------- */
+
+.hero {
+    height: 250px;
+    display: flex;
+    flex-direction: column;   /* empile titre + sous-titre verticalement */
+    justify-content: center;  /* centrage vertical */
+    align-items: center;      /* centrage horizontal */
+    text-align: center;
+    background-color: #eafaf3; /* vert très clair, cohérent avec le thème */
+    padding: 0 15px; /* évite que le texte touche les bords sur petit écran */
+}
+
+/* --------------------------------------------------------------------------
+   4. CONTENU PRINCIPAL (main)
+   Séance 7 : max-width remplace width -> fluide, plafonné, jamais de
+   débordement sur petit écran
+   -------------------------------------------------------------------------- */
+
+main {
+    max-width: 700px; /* 700px si la place existe, moins sinon (avant : width) */
+    margin: 0 auto;   /* 0 en haut/bas, auto à gauche/droite -> centrage horizontal */
+    padding: 20px 15px;
+    box-sizing: border-box; /* le padding ne fait pas dépasser la largeur totale */
+}
+
+/* --------------------------------------------------------------------------
+   5. RANGÉE DE CARTES EN FLEXBOX (ex. section "Nos rubriques")
+   Un seul axe à distribuer : Flexbox reste le bon outil ici (séance 5)
+   -------------------------------------------------------------------------- */
+
+.rangee-cartes {
+    display: flex;
+    gap: 20px;          /* espace entre les cartes */
+    flex-wrap: wrap;    /* retour à la ligne si pas assez de place */
+    margin: 20px 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. GALERIE EN GRID (ex. cartes produits de la boutique, "Nos rubriques")
+   Séance 6, exercice 1 : plusieurs colonnes ET plusieurs lignes -> Grid
+   Séance 7, exercice 2 : la grille devient "caméléon" (voir media queries)
+   -------------------------------------------------------------------------- */
+
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* base : 3 colonnes égales */
+    gap: 15px;
+    margin: 20px 0;
+}
+
+/* Bonus exercice 1 (séance 6) : colonne latérale fixe à gauche de la galerie */
+.galerie-avec-lateral {
+    display: grid;
+    grid-template-columns: 200px 1fr; /* colonne catégories + galerie */
+    gap: 20px;
+}
+
+/* Carte "à la une" : s'étend sur 2 colonnes de la grille (base uniquement,
+   repasse à 1 colonne sur téléphone, voir media queries) */
+.produit-vedette {
+    grid-column: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   7. CARTE (style commun, utilisé en Flexbox comme en Grid)
+   -------------------------------------------------------------------------- */
+
+.carte {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s, border-color 0.2s; /* survol en douceur */
+    box-sizing: border-box;
+
+    /* Séance 6 : la carte devient le "repère" pour positionner un badge
+       en absolute à l'intérieur (voir .badge plus bas) */
+    position: relative;
+}
+
+/* Cartes utilisées dans .rangee-cartes : largeur égale entre elles (Flexbox) */
+.rangee-cartes .carte {
+    flex: 1;
+    min-width: 200px; /* évite que les cartes deviennent trop étroites avant de wrapper */
+}
+
+/* Bonus : au survol, ombre plus marquée + bordure couleur du thème */
+.carte:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-color: #008751;
+}
+
+/* Bonus mini-projet séance 5 : carte "Promotion" deux fois plus large (Flexbox) */
+.carte-promo {
+    flex: 2;
+}
+
+/* --------------------------------------------------------------------------
+   8. BADGE POSITIONNÉ (ex. "Promo", "Nouveau")
+   Séance 6, exercice 3 : duo position relative (parent .carte) / absolute (badge)
+   -------------------------------------------------------------------------- */
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #E8112D; /* rouge du drapeau */
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   9. BOUTON "HAUT DE PAGE"
+   Séance 6, bonus exercice 3 : fixé en bas à droite de l'écran
+   -------------------------------------------------------------------------- */
+
+.bouton-haut {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #008751;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 16px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   10. MISE EN PAGE EN ZONES NOMMÉES (ex. CV deux colonnes, accueil magazine)
+   Séance 6, exercice 2 et mini-projet : grid-template-areas
+   Séance 7, exercice 3 : les zones se réorganisent sur téléphone
+   -------------------------------------------------------------------------- */
+
+.mise-en-page {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* colonne latérale fixe + contenu flexible */
+    grid-template-areas:
+        "entete  entete"
+        "lateral contenu"
+        "pied    pied";
+    gap: 20px;
+}
+
+.mise-en-page > header  { grid-area: entete; }
+.mise-en-page > aside   { grid-area: lateral; }
+.mise-en-page > main    { grid-area: contenu; }
+.mise-en-page > footer  { grid-area: pied; }
+
+/* Dans une mise en page en grille, main ne doit plus garder sa largeur
+   fixe de 700px (section 4) : il doit remplir sa colonne de la grille */
+.mise-en-page > main {
+    max-width: none;
+    margin: 0;
+}
+
+/* La colonne latérale prend un style "carte" pour se distinguer du contenu */
+.mise-en-page > aside {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.mise-en-page > aside img {
+    border-radius: 8px; /* max-width: 100% est déjà global (section 1) */
+}
+
+/* --------------------------------------------------------------------------
+   11. TABLEAUX (ex. menu du restaurant, CV)
+   Séance 7 : un conteneur .tableau-scroll autour d'un tableau trop large
+   lui permet de défiler horizontalement sans casser le reste de la page
+   -------------------------------------------------------------------------- */
+
+.tableau-scroll {
+    overflow-x: auto; /* défilement horizontal interne, seulement si besoin */
+    margin: 0 0 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;      /* évite les doubles bordures entre cellules */
+    border: 1px solid #ccc;         /* bordure fine de la carte */
+    border-radius: 8px;             /* coins arrondis */
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* ombre portée */
+}
+
+/* Quand un tableau est dans .tableau-scroll, la marge est gérée par le conteneur */
+.tableau-scroll table {
+    margin: 0;
+}
+
+table:not(.tableau-scroll table) {
+    margin: 0 0 20px 0;
+}
+
+/* En-têtes du tableau : fond vert, texte blanc */
+th {
+    background-color: #008751;
+    color: white;
+    padding: 8px;
+}
+
+/* Cellules : un peu d'air pour que le texte ne soit plus collé */
+td {
+    padding: 8px;
+}
+
+/* Classe réutilisable pour les prix (à ajouter dans le HTML : class="prix") */
+.prix {
+    color: #E8112D; /* rouge du drapeau */
+    font-weight: bold;
+}
+
+/* Mise en valeur du plat phare (à ajouter dans le HTML : class="specialite") */
+.specialite {
+    background-color: #fff3cd; /* fond jaune très clair pour se démarquer */
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   12. FORMULAIRES (contact, inscription)
+   Séance 7 : champs pleine largeur, jamais plus larges que leur conteneur
+   -------------------------------------------------------------------------- */
+
+input, select, textarea, button {
+    max-width: 100%;
+    box-sizing: border-box;
+    font: inherit; /* les champs héritent de la police du site, pas de la police système */
+}
+
+/* Champs de saisie et zone de texte : pleine largeur de leur conteneur,
+   surtout utile sur téléphone (mini-projet, séance 7). Les boutons et les
+   cases à cocher/radio gardent leur taille naturelle, d'où la liste explicite. */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   13. PIED DE PAGE (footer)
+   Séance 5, bonus : trois blocs distribués avec space-around
+   -------------------------------------------------------------------------- */
+
+footer {
+    background-color: #222;   /* fond sombre */
+    color: #f7f7f7;           /* texte clair */
+    display: flex;
+    justify-content: space-around; /* répartition égale des 3 blocs */
+    align-items: center;
+    flex-wrap: wrap;               /* passe à la ligne sur petit écran */
+    gap: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   14. MEDIA QUERIES (séance 7)
+   Toujours en fin de fichier, de la plus large à la plus étroite
+   ========================================================================== */
+
+/* ------------------------- Tablette : jusqu'à 992px ------------------------- */
+@media (max-width: 992px) {
+    .galerie {
+        grid-template-columns: repeat(2, 1fr); /* 3 -> 2 colonnes */
+    }
+}
+
+/* ------------------------- Téléphone : jusqu'à 600px ------------------------- */
+@media (max-width: 600px) {
+    /* Grille caméléon : 2 -> 1 colonne (exercice 2) */
+    .galerie {
+        grid-template-columns: 1fr;
+        gap: 10px; /* bonus : espacements réduits sur téléphone */
+    }
+
+    .carte {
+        padding: 10px; /* bonus : padding réduit sur téléphone */
+    }
+
+    /* La carte "à la une" reprend une largeur normale (exercice 2) */
+    .produit-vedette {
+        grid-column: span 1;
+    }
+
+    /* En-tête : plus fixe, sinon il mangerait un tiers de l'écran (exercice 3) */
+    header {
+        position: static;
+    }
+
+    body {
+        padding-top: 0; /* plus besoin de compenser un header fixe */
+        font-size: 15px;
+    }
+
+    /* Nav empilée verticalement au lieu de côte à côte */
+    nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    /* Mise en page en zones nommées : tout sur une seule colonne (exercice 3) */
+    .mise-en-page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "entete"
+            "contenu"
+            "lateral"
+            "pied";
+    }
+
+    /* Tableaux plus compacts pour rester lisibles sans zoomer (mini-projet) */
+    th, td {
+        padding: 4px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ------------------------- Très grand écran : à partir de 1400px ------------------------- */
+@media (min-width: 1400px) {
+    /* Bonus exercice 3 : le contenu de l'accueil (mise en page Grid)
+       se plafonne pour ne pas s'étirer à l'infini sur très grand écran */
+    .mise-en-page {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+}

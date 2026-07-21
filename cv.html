@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV de Frédéric BALAGUEMA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mise-en-page">
+    <!-- CV réalisé par Frédéric BALAGUEMA - version 3 (mise en page Grid) - séance 6 -->
+
+    <header>
+        <h1>Frédéric BALAGUEMA</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="boutique.html"> Ma Boutique</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="inscription.html">Inscription</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#parcours">Aller au Parcours</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Colonne latérale (grid-area: lateral) : photo, contact, compétences -->
+    <aside>
+        <img src="images/fred.jpg" alt="Photo de profil de Frédéric BALAGUEMA">
+
+        <h2>Contact</h2>
+        <p><a href="mailto:fredericbalaguema@gmail.com">M'écrire</a></p>
+
+        <h2>Compétences</h2>
+        <ul>
+            <li>Développement web (HTML, CSS, JavaScript)</li>
+            <li>Maintenance informatique</li>
+            <li>Gestion de projets numériques</li>
+            <li>Création de solutions innovantes</li>
+            <li>Import et export Chine-Afrique</li>
+        </ul>
+
+        <h2>Langues</h2>
+        <ul>
+            <li>Français
+                <ul>
+                    <li>Lu : Courant</li>
+                    <li>Écrit : Courant</li>
+                    <li>Parlé : Courant</li>
+                </ul>
+            </li>
+            <li>Anglais
+                <ul>
+                    <li>Lu : Intermédiaire</li>
+                    <li>Écrit : Débutant</li>
+                    <li>Parlé : Débutant</li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Colonne principale (grid-area: contenu) : présentation, parcours -->
+    <main>
+        <section>
+            <h2>Présentation</h2>
+            <p>
+                Je suis <strong>étudiant en Mathématiques Informatiques (MI3)</strong> à la <em>FAST</em> de Natitingou,
+                passionné par <em>le développement web</em> et <em>la création de solutions numériques innovantes</em>.
+                Mon objectif est de contribuer activement à des <em>projets technologiques stimulants</em> et
+                d'<em>acquérir une expérience pratique</em> dans le domaine du digital.
+            </p>
+        </section>
+
+        <section id="parcours">
+            <h2>Parcours</h2>
+            <div class="tableau-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Année</th>
+                        <th>Diplôme ou formation</th>
+                        <th>Établissement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025 - 2026</td>
+                        <td>Participation à des projets numériques et stages pratiques</td>
+                        <td>Club IA CAEB</td>
+                    </tr>
+                    <tr>
+                        <td>2024 - 2026</td>
+                        <td>Formation en développement web et maintenance informatique</td>
+                        <td>BAF DIGITAL</td>
+                    </tr>
+                    <tr>
+                        <td>2023 - Présent</td>
+                        <td>Étudiant en Mathématiques Informatiques (MI)</td>
+                        <td>FAST de Natitingou, UNSTIM</td>
+                    </tr>
+                    <tr>
+                        <td>2023</td>
+                        <td>Baccalauréat scientifique</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>En savoir plus</h2>
+            <p>
+                <a href="https://developer.mozilla.org" target="_blank">Mozilla Developer Network</a> —
+                ressource que j'utilise pour approfondir le développement web.
+            </p>
+        </section>
+    </main>
+
+    <!-- Pied de page (grid-area: pied) : toute la largeur, en 3 blocs -->
+    <footer>
+        <div>Frédéric BALAGUEMA - 2026</div>
+        <div><a href="index.html">Retour à l'accueil</a></div>
+        <div>copyright © 2026 Frédéric BALAGUEMA. Tous droits réservés.</div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Accueil</title>
+</head>
+<body class="mise-en-page">
+    <!-- Page d'accueil réalisée par Frédéric BALAGUEMA - séance 6 : mise en page magazine en Grid -->
+
+    <header>
+        <h1>Collège de Yimporima</h1>
+        <nav>
+            <ul>
+                <li><a href="boutique.html">Ma Boutique</a></li>
+                <li><a href="menu.html">Le Menu</a></li>
+                <li><a href="cv.html">Mon CV</a></li>
+                <li><a href="inscription.html">Inscription</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Colonne latérale (grid-area: lateral) : liens utiles, annonces -->
+    <aside>
+        <h2>Liens utiles</h2>
+        <ul>
+            <li><a href="https://eresultats.bj/" target="_blank">Résultats des examens</a></li>
+            <li><a href="cv.html">Mon CV</a></li>
+            <li><a href="inscription.html">Inscription Web Academy</a></li>
+        </ul>
+
+        <h2>Annonces</h2>
+        <p>Les inscriptions à la Web Academy sont ouvertes pour la prochaine session.</p>
+    </aside>
+
+    <!-- Contenu principal (grid-area: contenu) -->
+    <main>
+        <section>
+            <h2>Nos rubriques</h2>
+            <div class="galerie">
+                <!-- Carte "à la une" : s'étend sur 2 colonnes -->
+                <div class="carte produit-vedette">
+                    <span class="badge">Nouveau</span>
+                    <h3>S'inscrire</h3>
+                    <p>Rejoignez la Web Academy et démarrez votre parcours digital dès aujourd'hui.</p>
+                    <a href="inscription.html">S'inscrire</a>
+                </div>
+                <div class="carte">
+                    <h3>Le menu</h3>
+                    <p>Découvrez les plats du jour chez Tanti Rachidatou.</p>
+                    <a href="menu.html">Voir le menu</a>
+                </div>
+                <div class="carte">
+                    <h3>La boutique</h3>
+                    <p>Retrouvez BAF DIGITAL, formation et maintenance informatique.</p>
+                    <a href="Boutique.html">Visiter la boutique</a>
+                </div>
+                <div class="carte">
+                    <h3>Mon CV</h3>
+                    <p>Parcours, compétences et projets de Frédéric BALAGUEMA.</p>
+                    <a href="cv.html">Voir le CV</a>
+                </div>
+                <div class="carte">
+                    <h3>Nous contacter</h3>
+                    <p>Une question ? Écrivez-nous via le formulaire de contact.</p>
+                    <a href="contact.html">Contacter</a>
+                </div>
+                <div class="carte">
+                    <h3>Résultats d'examens</h3>
+                    <p>Consultez les résultats des examens et concours du Bénin.</p>
+                    <a href="https://eresultats.bj/" target="_blank">Consulter</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Classe Tle D</h2>
+            <h3>Emploi du temps</h3>
+            <h3>Effectif</h3>
+        </section>
+
+        <section>
+            <h2>Classe 2nde D</h2>
+            <h3>Emploi du temps</h3>
+            <h3>Effectif</h3>
+        </section>
+
+        <section>
+            <h2>Ressources</h2>
+            <img src="images/robot-mbot.jpeg" alt="Robot MBot de fred" width="300">
+            <img src="images/xARM.png" alt="xARM" width="300">
+        </section>
+    </main>
+
+    <!-- Pied de page (grid-area: pied) : pleine largeur, en 3 blocs -->
+    <footer>
+        <div>Frédéric BALAGUEMA - 2026</div>
+        <div><a href="contact.html">Nous contacter</a></div>
+        <div>copyright © 2026 Frédéric BALAGUEMA. Tous droits réservés.</div>
+    </footer>
+
+</body>
+</html>

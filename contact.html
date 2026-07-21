@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contactez-nous</title>
+</head>
+<body>
+    <!-- Page Contact réalisée par Frédéric BALAGUEMA - 12/07/2026 -->
+    <header>
+        <h1>Contactez-nous</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="boutique.html">Ma Boutique</a></li>
+                <li><a href="menu.html">Le Menu</a></li>
+                <li><a href="cv.html">Mon CV</a></li>
+                <li><a href="inscription.html">Inscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <form action="traitement.html" method="get">
+
+                <label for="nom">Votre nom :</label><br>
+                <input type="text" id="nom" name="nom" placeholder="Ex : Frédéric BALAGUEMA" required minlength="2"><br><br>
+
+                <label for="email">Votre e-mail :</label><br>
+                <input type="email" id="email" name="email" placeholder="exemple@mail.com" required><br><br>
+
+                <label for="tel">Votre téléphone (01XXXXXXXX) :</label><br>
+                <input type="tel" id="tel" name="tel" placeholder="0146362500"
+                       pattern="01[0-9]{8}" title="10 chiffres commençant par 01"><br><br>
+
+                <label for="ville">Votre ville :</label><br>
+                <select id="ville" name="ville">
+                    <option value="">-- Choisissez --</option>
+                    <option value="natitingou">Natitingou</option>
+                    <option value="cotonou">Cotonou</option>
+                    <option value="porto-novo">Porto-Novo</option>
+                    <option value="parakou">Parakou</option>
+                </select><br><br>
+
+                <p>Vous êtes :</p>
+                <input type="radio" id="etudiant" name="statut" value="etudiant" checked>
+                <label for="etudiant">Étudiant</label><br>
+                <input type="radio" id="professionnel" name="statut" value="professionnel">
+                <label for="professionnel">Professionnel</label><br>
+                <input type="radio" id="autre" name="statut" value="autre">
+                <label for="autre">Autre</label><br><br>
+
+                <p>Sujets qui vous intéressent :</p>
+                <input type="checkbox" id="web" name="sujets" value="web">
+                <label for="web">Développement web</label><br>
+                <input type="checkbox" id="ia" name="sujets" value="ia">
+                <label for="ia">Intelligence artificielle</label><br>
+                <input type="checkbox" id="digital" name="sujets" value="digital">
+                <label for="digital">Formation digitale</label><br><br>
+
+                <label for="msg">Votre message :</label><br>
+                <textarea id="msg" name="msg" rows="5" required></textarea><br><br>
+
+                <button type="submit">Envoyer</button>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- Pied de page en 3 blocs distribués avec space-around -->
+    <footer>
+        <div>Frédéric BALAGUEMA - 2026</div>
+        <div><a href="index.html">Retour à l'accueil</a></div>
+        <div>copyright © 2026 Frédéric BALAGUEMA. Tous droits réservés.</div>
+    </footer>
+
+</body>
+</html>

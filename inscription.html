@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Inscription - Web Academy</title>
+</head>
+<body>
+    <!-- Fiche d'inscription réalisée par Frédéric BALAGUEMA - 12/07/2026 -->
+
+    <header>
+        <h1>Fiche d'inscription à la Web Academy</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="boutique.html">Ma Boutique</a></li>
+                <li><a href="menu.html">Le Menu</a></li>
+                <li><a href="cv.html">Mon CV</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <form action="traitement.html" method="post">
+
+                <fieldset>
+                    <legend>Identité</legend>
+
+                    <label for="nom">Nom complet :</label><br>
+                    <input type="text" id="nom" name="nom" required minlength="2"
+                           placeholder="Ex : Frédéric BALAGUEMA"><br><br>
+
+                    <label for="naissance">Date de naissance :</label><br>
+                    <input type="date" id="naissance" name="naissance"><br><br>
+
+                    <label for="email">E-mail :</label><br>
+                    <input type="email" id="email" name="email" required
+                           placeholder="exemple@mail.com"><br><br>
+
+                    <label for="tel">Téléphone (01XXXXXXXX) :</label><br>
+                    <input type="tel" id="tel" name="tel"
+                           pattern="01[0-9]{8}" title="10 chiffres commençant par 01"
+                           placeholder="0146362500"><br><br>
+
+                    <label for="ville">Ville :</label><br>
+                    <select id="ville" name="ville">
+                        <option value="">-- Choisissez --</option>
+                        <option value="natitingou">Natitingou</option>
+                        <option value="cotonou">Cotonou</option>
+                        <option value="porto-novo">Porto-Novo</option>
+                        <option value="parakou">Parakou</option>
+                        <option value="abomey">Abomey</option>
+                    </select>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Niveau</legend>
+
+                    <input type="radio" id="debutant" name="niveau" value="debutant" checked>
+                    <label for="debutant">Débutant</label><br>
+                    <input type="radio" id="intermediaire" name="niveau" value="intermediaire">
+                    <label for="intermediaire">Intermédiaire</label><br>
+                    <input type="radio" id="avance" name="niveau" value="avance">
+                    <label for="avance">Avancé</label>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Modules souhaités</legend>
+
+                    <input type="checkbox" id="html" name="modules" value="html">
+                    <label for="html">HTML</label><br>
+                    <input type="checkbox" id="css" name="modules" value="css">
+                    <label for="css">CSS</label><br>
+                    <input type="checkbox" id="javascript" name="modules" value="javascript">
+                    <label for="javascript">JavaScript</label><br>
+                    <input type="checkbox" id="python" name="modules" value="python">
+                    <label for="python">Python</label><br>
+                    <input type="checkbox" id="django" name="modules" value="django">
+                    <label for="django">Django</label>
+                </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Motivation</legend>
+
+                    <label for="motivation">Pourquoi souhaitez-vous rejoindre la Web Academy ?</label><br>
+                    <textarea id="motivation" name="motivation" rows="6" required></textarea>
+                </fieldset>
+
+                <br>
+
+                <button type="submit">Envoyer ma candidature</button>
+
+            </form>
+        </section>
+    </main>
+
+    <!-- Pied de page en 3 blocs distribués avec space-around -->
+    <footer>
+        <div>Frédéric BALAGUEMA - 2026</div>
+        <div><a href="index.html">Retour à l'accueil</a></div>
+        <div>copyright © 2026 Frédéric BALAGUEMA. Tous droits réservés.</div>
+    </footer>
+
+</body>
+</html>
